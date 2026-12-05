@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terima Kasih, Ms. Agustine</title>
+    
+    <!-- Tailwind CSS untuk tata letak responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EB',
+                            200: '#EAE0CC',
+                        },
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#D4AF37',
+                            600: '#B48E22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            background-image: radial-gradient(#E2D7C1 1px, transparent 1px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+        }
+
+        .petal {
+            position: fixed;
+            top: -10%;
+            z-index: 0;
+            pointer-events: none;
+            animation: fall linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+            15% { opacity: 0.65; }
+            85% { opacity: 0.65; }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(25px); opacity: 0; }
+        }
+
+        .polaroid-card {
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .polaroid-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 28px -6px rgba(15, 23, 42, 0.14);
+            border-color: #D4AF37;
+        }
+        .polaroid-card:active {
+            transform: translateY(-2px) scale(0.99);
+        }
+
+        .modal-box {
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.94) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans text-navy-800 antialiased selection:bg-gold-500 selection:text-white">
+
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        
+        <!-- Header Halaman -->
+        <header class="text-center mb-10 sm:mb-12">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-cream-200/80 text-navy-900 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-3 shadow-xs">
+                ✨ Buku Kenangan Digital • Angkatan 2026 ✨
+            </span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-navy-900 tracking-tight leading-tight">
+                Terima Kasih, Ms. Agustine
+            </h1>
+            <p class="mt-3 text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">
+                Setiap ilmu, kesabaran, dan ketulusan yang Ibu berikan akan selalu menjadi cahaya di langkah masa depan kami.
+            </p>
+        </header>
+
+        <!-- 1. KARTU UTAMA GURU -->
+        <section aria-label="Profil Utama Guru" class="max-w-3xl mx-auto mb-16 sm:mb-20">
+            <div class="relative bg-white rounded-3xl shadow-xl border-2 border-cream-200 p-6 sm:p-10 text-center overflow-hidden">
+                <div class="absolute top-0 left-0 w-28 h-28 bg-gradient-to-br from-amber-100/70 to-transparent rounded-br-full pointer-events-none"></div>
+                <div class="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-slate-100 to-transparent rounded-tl-full pointer-events-none"></div>
+
+                <!-- Foto Guru Berbingkai Emas -->
+                <div class="relative inline-block mb-5">
+                    <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 bg-gradient-to-tr from-gold-600 via-gold-400 to-amber-200 shadow-lg mx-auto">
+                        <img 
+                            id="teacher-photo"
+                            src="https://imgur.com/SoX7k4I.jpg" 
+                            alt="Foto Ms. Agustine Sinaga M.Pd." 
+                            referrerpolicy="no-referrer"
+                            class="w-full h-full object-cover rounded-full border-4 border-white bg-cream-100"
+                        >
+                    </div>
+                    <div class="absolute -bottom-1 right-2 bg-navy-900 text-gold-400 w-10 h-10 rounded-full flex items-center justify-center shadow-md border-2 border-white" title="Guru Terbaik Kami">
+                        <i class="fa-solid fa-award text-base"></i>
+                    </div>
+                </div>
+
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy-900 mb-1">
+                    Ms. Agustine Sinaga M.Pd.
+                </h2>
+                <p class="text-gold-600 font-semibold text-sm sm:text-base tracking-wide mb-6">
+                    Guru Biologi
+                </p>
+
+                <div class="flex items-center justify-center gap-3 mb-6">
+                    <span class="h-px w-14 bg-cream-200"></span>
+                    <i class="fa-solid fa-heart text-rose-500 text-xs"></i>
+                    <span class="h-px w-14 bg-cream-200"></span>
+                </div>
+
+                <blockquote class="relative max-w-2xl mx-auto">
+                    <i class="fa-solid fa-quote-left text-cream-200 text-3xl sm:text-4xl absolute -top-3 -left-1 sm:-left-6 select-none"></i>
+                    <p class="text-slate-700 text-base sm:text-lg leading-relaxed italic font-serif px-4">
+                        "Terima kasih telah menjadi sosok ibu, pembimbing, sekaligus inspirasi terbaik bagi kami di sekolah. Kesabaran Ibu dalam menjelaskan hal tersulit dan nasihat bijak di setiap pagi akan selalu terukir di hati kami. Selamat bertugas di tempat yang baru, Ibu. Doa terbaik kami selalu menyertai langkah Ibu."
+                    </p>
+                    <footer class="mt-4 text-sm font-bold text-navy-900 not-italic">
+                        — Dengan Penuh Hormat & Cinta, Keluarga Besar IX
+                    </footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- 2. GALERI FOTO MURID BERGAYA POLAROID -->
+        <section aria-label="Galeri Foto & Pesan Murid">
+            <div class="mb-8 pb-4 border-b border-cream-200 text-center sm:text-left">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">
+                    Jejak Kenangan & Surat Murid
+                </h3>
+                <p class="text-slate-600 text-sm mt-1">
+                    <i class="fa-regular fa-hand-pointer text-gold-600 mr-1"></i>
+                    Klik atau pencet foto murid di bawah ini untuk membuka surat perpisahan pribadinya.
+                </p>
+            </div>
+
+            <!-- SPACE FOTO BERSAMA (Ganti link foto di GROUP_PHOTO_URL pada script di bawah) -->
+            <div class="mb-8 sm:mb-10 bg-white p-3.5 sm:p-5 rounded-3xl shadow-lg border-2 border-cream-200">
+                <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden bg-cream-100">
+                    <img 
+                        id="group-photo"
+                        src="https://imgur.com/h0OtFyN.jpeg" 
+                        alt="Foto Bersama Ms. Agustine dan Seluruh Murid Angkatan IX" 
+                        referrerpolicy="no-referrer"
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute top-3 left-3 sm:top-4 sm:left-4 bg-navy-900/80 backdrop-blur-xs text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full shadow flex items-center gap-2">
+                        <i class="fa-solid fa-camera-retro text-gold-400"></i>
+                        <span>Foto Bersama teman-teman</span>
+                    </div>
+                </div>
+                <div class="mt-3.5 sm:mt-4 px-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-center sm:text-left">
+                    <h4 class="font-serif font-bold text-navy-900 text-lg sm:text-xl">
+                        Kebersamaan Kami Bersama Ms. Agustine
+                    </h4>
+                    <span class="text-xs sm:text-sm text-slate-500 font-medium">
+                         Angkatan 2026
+                    </span>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Polaroid Murid -->
+            <div id="students-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6"></div>
+        </section>
+
+        <footer class="mt-20 text-center text-slate-500 text-xs sm:text-sm pb-6">
+            <p>Dibuat dengan rasa hormat dan terima kasih yang tak terhingga ❤️</p>
+        </footer>
+    </main>
+
+    <!-- 3. MODAL SURAT KENANGAN MURID -->
+    <div id="message-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-student-name">
+        <div class="modal-box relative w-full max-w-lg bg-cream-50 rounded-3xl shadow-2xl border-2 border-cream-200 overflow-hidden">
+            
+            <button 
+                type="button"
+                id="btn-close-message-modal"
+                class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-rose-500 text-navy-900 hover:text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                title="Tutup Surat (Esc)"
+                aria-label="Tutup"
+            >
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="bg-gradient-to-r from-navy-900 to-navy-800 px-6 py-6 text-white flex items-center gap-4 sm:gap-5">
+                <img
+                    id="modal-student-photo"
+                    src="" 
+                    alt="Foto Murid" 
+                    referrerpolicy="no-referrer"
+                    class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-gold-400 shadow-lg shrink-0 bg-cream-100"
+                >
+                <div class="pr-6">
+                    <span class="inline-block text-[11px] uppercase tracking-widest text-gold-400 font-bold mb-1">
+                        Surat Kenangan Dari
+                    </span>
+                    <h4 id="modal-student-name" class="font-serif text-xl sm:text-2xl font-bold leading-snug text-white"></h4>
+                    <p id="modal-student-class" class="text-slate-300 text-xs sm:text-sm mt-1 flex items-center gap-1.5">
+                        <i class="fa-solid fa-graduation-cap text-gold-400 text-xs"></i>
+                        <span></span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 bg-white max-h-[55vh] overflow-y-auto">
+                <div class="flex items-center gap-2 text-gold-600 mb-3">
+                    <i class="fa-solid fa-envelope-open-text text-lg"></i>
+                    <span class="text-xs font-semibold uppercase tracking-wider">Pesan Perpisahan</span>
+                </div>
+                <p id="modal-student-message" class="text-slate-700 text-base sm:text-lg leading-relaxed whitespace-pre-line font-sans"></p>
+                <div class="mt-6 pt-4 border-t border-cream-200 flex items-center justify-between text-xs text-slate-400">
+                    <span id="modal-counter" class="font-medium text-slate-500"></span>
+                    <span class="italic font-serif text-gold-600 font-semibold">"Terima kasih, Ms. Agustine"</span>
+                </div>
+            </div>
+
+            <div class="bg-cream-100 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2 border-t border-cream-200">
+                <button 
+                    type="button"
+                    id="btn-prev-student"
+                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-navy-900 hover:text-gold-600 bg-white hover:bg-cream-50 px-3.5 py-2 rounded-xl shadow-xs border border-cream-200 transition-all cursor-pointer active:scale-95"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Pesan Sebelumnya</span>
+                </button>
+
+                <button 
+                    type="button"
+                    id="btn-next-student"
+                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-navy-900 hover:text-gold-600 bg-white hover:bg-cream-50 px-3.5 py-2 rounded-xl shadow-xs border border-cream-200 transition-all cursor-pointer active:scale-95"
+                >
+                    <span>Pesan Berikutnya</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // PENGATURAN LINK IMGUR & DATABASE GOOGLE SPREADSHEET / GOOGLE DRIVE
+        // =========================================================================
+        // 1. Tempel URL Web App Google Apps Script Anda di bawah ini untuk memuat data dari Google Spreadsheet:
+        const GOOGLE_SCRIPT_URL = "GANTI_DENGAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT";
+
+        // 2. Link Imgur Foto Ms. Agustine:
+        const TEACHER_IMGUR_URL = "https://i.imgur.com/GANTI_LINK_IMGUR_MS_AGUSTINE.jpg";
+
+        // 3. Link Imgur / Google Drive Foto Bersama (Ganti link di bawah ini dengan link foto bersama kalian):
+        const GROUP_PHOTO_URL = "https://i.imgur.com/GANTI_LINK_IMGUR_FOTO_BERSAMA.jpg";
+
+        // 4. Set ke false jika semua data murid sudah dimasukkan ke Google Spreadsheet dan tidak ingin menampilkan data bawaan:
+        const SHOW_DEFAULT_STUDENTS = true;
+
+        function createGroupPlaceholderSVG() {
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500">
+                    <defs>
+                        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#F7F3EB"/>
+                            <stop offset="100%" stop-color="#EAE0CC"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="1200" height="500" fill="url(#bg)"/>
+                    <rect x="32" y="32" width="1136" height="436" rx="24" fill="none" stroke="#D4AF37" stroke-width="3" stroke-dasharray="12 10"/>
+                    <g transform="translate(600, 215)" text-anchor="middle" font-family="sans-serif">
+                        <circle cx="0" cy="-35" r="38" fill="#1E293B"/>
+                        <rect x="-20" y="-47" width="40" height="26" rx="5" fill="none" stroke="#FBBF24" stroke-width="3"/>
+                        <circle cx="0" cy="-34" r="7" fill="none" stroke="#FBBF24" stroke-width="3"/>
+                        <text y="32" font-size="26" font-weight="700" fill="#0F172A">Space Foto Bersama Angkatan IX</text>
+                        <text y="66" font-size="17" fill="#475569">Tempel link foto Imgur atau Google Drive pada variabel GROUP_PHOTO_URL di dalam kode</text>
+                    </g>
+                </svg>
+            `.trim();
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        function createAvatarSVG(bgColor, shirtColor, hairColor, isFemale, glasses = false) {
+            const hairBack = isFemale 
+                ? `<path d="M52 75 C52 35, 148 35, 148 75 L155 155 L45 155 Z" fill="${hairColor}"/>` 
+                : '';
+            const hairFront = isFemale
+                ? `<path d="M58 72 C65 42, 135 42, 142 72 C130 58, 95 55, 58 72 Z" fill="${hairColor}"/>`
+                : `<path d="M58 74 C58 38, 142 38, 142 74 C135 55, 65 55, 58 74 Z" fill="${hairColor}"/>`;
+            const glassesSVG = glasses
+                ? `<g stroke="#1E293B" stroke-width="3" fill="rgba(255,255,255,0.25)">
+                     <rect x="70" y="76" width="24" height="16" rx="4"/>
+                     <rect x="106" y="76" width="24" height="16" rx="4"/>
+                     <line x1="94" y1="83" x2="106" y2="83"/>
+                   </g>`
+                : '';
+
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                    <rect width="200" height="200" fill="${bgColor}"/>
+                    <circle cx="100" cy="100" r="85" fill="rgba(255,255,255,0.35)"/>
+                    ${hairBack}
+                    <path d="M35 200 C35 148, 165 148, 165 200 Z" fill="${shirtColor}"/>
+                    <path d="M84 148 L100 172 L116 148 Z" fill="#FFFFFF"/>
+                    <rect x="88" y="120" width="24" height="30" rx="10" fill="#F3C69F"/>
+                    <ellipse cx="100" cy="86" rx="38" ry="44" fill="#FAD3B2"/>
+                    <circle cx="84" cy="84" r="4" fill="#1E293B"/>
+                    <circle cx="116" cy="84" r="4" fill="#1E293B"/>
+                    <path d="M88 103 Q100 114 112 103" stroke="#9A3412" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                    ${glassesSVG}
+                    ${hairFront}
+                </svg>
+            `.trim();
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        function getDefaultStudentAvatar(index) {
+            const palettes = [
+                ['#FEF3C7', '#0F172A', '#3F3F46', true, false],
+                ['#E0E7FF', '#1E293B', '#27272A', true, true],
+                ['#DCFCE7', '#0F172A', '#3F3F46', false, false],
+                ['#FFE4E6', '#1E293B', '#451A03', false, true]
+            ];
+            const p = palettes[index % palettes.length];
+            return createAvatarSVG(p[0], p[1], p[2], p[3], p[4]);
+        }
+
+        function extractDriveFileId(url) {
+            if (!url) return null;
+            const matchPath = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (matchPath) return matchPath[1];
+            const matchParam = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (matchParam) return matchParam[1];
+            return null;
+        }
+
+        function normalizePhotoUrl(rawUrl) {
+            if (!rawUrl || typeof rawUrl !== 'string') return '';
+            const url = rawUrl.trim();
+            if (!url || url.includes('GANTI_LINK_IMGUR')) return '';
+
+            if (url.startsWith('data:image/')) return url;
+
+            if (!/^https?:\/\//i.test(url)) return '';
+
+            // Normalisasi link halaman Imgur tunggal (https://imgur.com/abc123) menjadi direct image
+            const imgurPageMatch = url.match(/^https?:\/\/(?:www\.)?imgur\.com\/([a-zA-Z0-9]+)(?:\.[a-zA-Z0-9]+)?$/i);
+            if (imgurPageMatch) {
+                return `https://i.imgur.com/${imgurPageMatch[1]}.jpg`;
+            }
+
+            // Normalisasi link Google Drive agar bisa tampil langsung di tag <img>
+            if (url.includes('drive.google.com')) {
+                const driveId = extractDriveFileId(url);
+                if (driveId) {
+                    return `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
+                }
+            }
+
+            return url;
+        }
+
+        function setSafeImageSource(imgEl, rawUrl, fallbackUrl) {
+            const normalized = normalizePhotoUrl(rawUrl);
+            imgEl.dataset.retriedDrive = '';
+
+            if (!normalized) {
+                imgEl.onerror = null;
+                imgEl.src = fallbackUrl;
+                return;
+            }
+
+            imgEl.onerror = function() {
+                const driveId = extractDriveFileId(normalized);
+                if (driveId && !this.dataset.retriedDrive) {
+                    this.dataset.retriedDrive = '1';
+                    this.src = ``;
+                    return;
+                }
+                this.onerror = null;
+                this.src = fallbackUrl;
+            };
+
+            imgEl.src = normalized;
+        }
+
+        function isDatabaseConfigured() {
+            return Boolean(
+                GOOGLE_SCRIPT_URL &&
+                GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/') &&
+                !GOOGLE_SCRIPT_URL.includes('GANTI_DENGAN_URL')
+            );
+        }
+
+        // DATA MURID BAWAAN
+        const DEFAULT_STUDENTS = [
+            {
+                name: "Jocelyn Aprilia Ciputri",
+                studentClass: "IX A",
+                photo: "https://imgur.com/441nJHM.jpg",
+                message: "hi ms agustinaaa, aku jocelYn yang projek meiosis II nya agakagak kaya gitu. zZr ya ZzZr aku tuh gaespek ms bakal resign secepat ini omggg, shock tercultur shock banget aku. makasiyaa miss uda mau ngajar angkatan kita ini dgn sabaaarr banget, kalo misalnya kita msi belom ngerti miss masi ajarinn, tRmaks ya miss,,,, sarangehyomis,,,, maafjugaya miss kalo misalnya kita ada salahh terus bikin miss marahmarahmuluu huhuhu. senengseneng yaa miss sama kehidupan yang baruu setelah keluar dari sini. thankyouuu miss 🤍"
+            },
+            {
+                name: "Metta Jayamanggalni",
+                studentClass: "IX A",
+                photo: "https://imgur.com/bI03haf.jpeg",
+                message: "buat Ms Agustine makasih ya uda ajarin aku selama 2 tahun, makasii uda mau sabar ngadepin angkatan kelas 9 makasi uda jadi guru bimbingan metta selama beberapa lomba maaf yaa ms belom menangg maaf juga kalo metta banyak salah ms. Semangat terus ya buat Ms Agustine, See u."
+            },
+            {
+                name: "Ruby Rochellia Bustan",
+                studentClass: "IX A",
+                photo: "https://imgur.com/iAfp1Jl.jpg",
+                message: "Thankyouu so much Ms atas kesabaran, ilmu, dan waktu yang sudah ms berikan kepada seluruh siswa siswi edbb. Sedih tauu ms dengar kabar kalau ms bakalan pindah, tapii mau bagaimanapun ituu aku mendoakan yang terbaik untuk langkah baru Ms Agustinaa ke depannyaa. ​Thankyouu udah selalu hadir membimbing dan mendengarkan kitaa semua. ​Semoga di tempat yang baru selalu diberi kelancaran, dan kebahagiaan yaa ms. Ms kalo sempat mampir ke sini yaaa, jangan lupain kitaa i love u ms Agustina😍😍"
+            },
+            {
+                name: "Vivian Simin",
+                studentClass: "IX A",
+                photo: "https://imgur.com/ZcbaE3k.jpg",
+                message: "halo miss agustina👋🏻, pertama tama aku mau ngucap terimakasih karena miss sudah menjadi guru kita selama 1 tahun lebih. Selama satu tahun itu aku ga cuman sekedar belajar Biologi tapi aku juga belajar cara menjadi orang lebih baik. Mungkin ms kadang kadang suka marah tapi aku tahu ko,miss sebenernya tidak mau kebiasaan buruk kita terjadi di masa depan kita. Ms hanya mau yg terbaik untuk kita.Miss juga menginspirasi aku untuk tidak pernah menyerah dengan mimpi aku.Ms pernah cerita kalau cita cita ms itu sebenernya kerja dibidang medis tetapi akhirnya menjadi guru. Yang aku dapat tuh ternyata semua hal tidak harus selalu berjalan dengan harapan dan rencana kita. Sekali lagi Terimakasi ya ms atas semua pegorbanan yang ms lakukan untuk kami.Semoga ms tambah sukses disekolah baru aku juga doain miss bahagia selalu. love you miss see you next time..."
+            },
+            {
+                name: "Marvell Tanaya Indra",
+                studentClass: "IX A",
+                photo: "https://imgur.com/4Fmy6qk.jpg",
+                message: "Haii Ms. Agustine, terima kasih banyak sudah menjadi guru yang sabar dan selalu mendukung aku selama ini. Banyak sekali pelajaran berharga yang aku dapat dari Ms Semoga Ms Agustine selalu diberikan kesehatan, kebahagiaan, dan kesuksesan di tempat/perjalanan yang baru. Thank you for everything, Ms. Agustine!"
+            },
+            {
+                name: "Khevin Lie Sutowo Wijaya",
+                studentClass: "IX A",
+                photo: "https://imgur.com/1DnTklh.jpg",
+                message: "Makasihhh misss udaahh baikk samaa kitaa semuaa walapunn cumann 2 tahunn ngajarin kitaaa di kelass 8 dann kelass 9, semangat teruss yaa miss dimanaapunn miss beradaaa"
+            },
+            {
+                name: "Jay Maxwell",
+                studentClass: "IX A",
+                photo: "https://imgur.com/fKhZP7s.jpeg",
+                message: "Terima kasih banyak miss  udah ngajarin aku selama 2 tahun mulai dari kelas 8, miss udah berusaha terbaik untuk memberi pelajaran yang berkualitas.. Selama aku liat miss selalu mencoba memilih metode pembelajaran yang paling baik sehingga kita semua bisa ngerti,, miss juga selalu menyayangi kita semua tanpa memandang perbedaan kita maupun dari kepintaran atau tingkah laku. Aku juga berterima kasih udah bantuin aku selama lomba osn yang dilakuin selama kelas 9. Sehat selalu miss, tuhan memberkati. Dont give up"
+            },
+                        {
+                name: "Deven Gomargana",
+                studentClass: "IX A",
+                photo: "https://imgur.com/ECkSKwy.jpeg",
+                message: "Perkenalkan nama saya Deven Dari kelas 9A, Mendengar kabar bahwa Miss akan resign tentu saya merasa sedih, karena pelajaran Biologi tidak akan terasa sama lagi tanpa kehadiran dan cara mengajar Miss yang menyenangkan. Terima kasih sudah membuat materi yang rumit menjadi mudah dipahami, serta selalu memotivasi kami untuk terus belajar dan mencintai ilmu pengetahuan. Semoga miss bahagia di tempat yang baru, bahagia terus Dan berumur panjang. Gan en 🙏🙏"
+            },
+            {
+                name: "Lindy Victoria Willy",
+                studentClass: "IX A",
+                photo: "https://imgur.com/o7S6Oh4.jpg",
+                message: "Aku mendoakan ms biar bisa menjalani kehidupan yang terbaik untuk ms, aku doain ms sukses selalu and living your best life! Semoga ms sukses selalu.Kenangan aku sama ms itu pas mau ke kota tua kita satu mobil Grab terus aku ngejokes sama ms dan kita ngobrol-ngobrol seru bersama-sama. Ituu seruu bangett , perjalanannya jadi engga membosankan. lopp youuu msss. JANGAN LUPAIN KITA YAA 🥺🥺😭."
+            },
+            {
+                name: "Anjeli Ram Tolani",
+                studentClass: "IX B",
+                photo: "https://imgur.com/UFDqKjj.jpg",
+                message: "Makassiihhh yaaa Miss Agustine 👩‍🏫 udh ajarin Anjeli ipa bio dari kelas 8️⃣ sampe kelas 9️⃣ awaal. Anjeli mauu minta maaf 🙏 sama miss kalo Anjeli sama temen temen Anjeli kadang suka bikin miss kesel 😡 karena kita blm paham sama materinya yang udh miss jelasin panjang lebar. Makassiihh 🙏 juga yaa miiss karena miss udh jadi guru yang terbaaiikkk 👍. Anjeli sama temen temen sayaang 🤍🤍 banget sama miss Agustine karena miss udh didik kitaa seperti miss mendidik anak anak miss pada umumnyaa ❤️❤️. Makasiihh 🙏 yaa miss karena miss nilai yang awalnya jelek jadi di rata rata sekarang karena miss kasih waktu untuk perbaikkan nilaaii 💯 kitaa. Miss jangan pernah lupain kita yaa miss😊. I love youu Miss Agustinee💗💗"
+            },
+            {
+                name: "Sunehna Ram Tolani",
+                studentClass: "IX B",
+                photo: "https://imgur.com/FBAZMHn.jpeg",
+                message: "No words can describe betapa bersyukurnya kita diajar sama guru sekeren dan sebaik Ms. Agustine. Thank you udah selalu dengerin dan bantu kita selama ini. Wishing you nothing but the best di tempat yang baru! Sehat dan sukses selalu ya Ms., we will miss you so much! 🤍✨"
+            },
+            {
+                name: "Jillian Adelle Lee",
+                studentClass: "IX B",
+                photo: "https://imgur.com/YftTXlb.jpeg",
+                message: "Dear Ms. Agustina, Thank you for always guiding us, teaching us, and being patient with our class. Kami sangat menghargai semua waktu dan usaha yang sudah ms kasi untuk kita. We know we’re not always the easiest class to handle. Maaf kalau selama ini kita sering berisik, susah diatur, atau kadang tidak dengerin ms. We’re truly grateful to have you as our teacher. semua pelajaran, nasihat, and all the memories we've made will forever stay with us. We wish you all the best. semoga ms selalu sehat dan bahagia wherever you go. Thank you for being part of our journey. We will definitely miss you.  With love, IX  -Jillian"
+            },
+            {
+                name: "Lachelle Annabelle",
+                studentClass: "IX B",
+                photo: "https://imgur.com/OracVBz.jpeg",
+                message: "Sedih banget denger kabar Ms. bakal berpisah sama kita. Terima kasih banyak ya Ms. udah jadi guru yang super sabar, asik, dan selalu support kita selama ini. Jujur, belajar bareng Ms. tuh selalu seru dan bikin materi yang susah jadi gampang dimengerti. Wishing you all the best untuk perjalanan dan tempat barunya ya Ms.! Semoga Ms. selalu sehat, makin sukses, dan dikelilingi hal-hal baik di mana pun berada. Jangan lupain kita-kita di sini ya Ms. Thank you so much for everything!"
+            },
+            {
+                name: "Elaine Huang",
+                studentClass: "IX A",
+                photo: "https://imgur.com/yMWV40S.jpeg",
+                message: "Hii miss Agustine, pertama, terimakasih sudah kasih kita tahu miss bakal tinggal edbb (meskipun sedih😭) atleast gk di ghosting. Kedua, terima kasih udh ajarin aku selama 2 tahun ini (+ binpres dan latihan osn kelas 7). First impression pas aku kelas 7 latihan osn sama miss, aku takut😂, tapi ternyata miss baik dan lama² feelingnya jadi lebih hangat. Terimakasih sudah mendampingi, sabar pas ajarin osn dan biologi. Mungkin kita dapat guru baru, tapi tak akan menggantikan miss dihatiku ❤️. Semoga miss mendapat calling miss yang sebenarnya. Semoga miss dan keluarga miss aman, sehat, bahagia. Aku akan rindu miss. Ingatlah tetap semangat miss, never give up. Love, Elaine"
+            },
+            {
+                name: "Jadon Chidjaya",
+                studentClass: "IX B",
+                photo: "https://imgur.com/X0zR536.jpeg",
+                message: "Namo Sanghyang Adi Buddhaya, Namo Buddhaya, Assamualaikum wr. wb., Shalom, Om swastiyatu, Namo Buddhaya, dan salam kebajikan. Puji syukur kita panjatkan ke Tuhan Yang Maha Esa karena atas berkat-Nya lah saya dapat menuliskan surat ini. Pertama-tama, saya ingin mengucapkan terimakasih sebesar-besarnya kepada Ms. Agustina. Ms. Agustina telah mengajari kita banyak hal, mulai dari awal-awal mempelajari mengenai sel, lalu lanjut ke saluran pernapasan, pencernaan, hingga sekarang ke pewarisan sifat. Saya sangat terkesan dalam Ms. Agustina mengajar. Terus terang saja, saya sangat suka cara Ms. Agustina menyampaikan materi. Santai, tenang, dan tidak terburu-buru. Kesannya seperti slow-living yah karena 3 JP tahun ini hehehe. Tetapi, Ms. Agustina telah meninggalkan kenangan yang indah saat kita masih kelas 8 dan kelas 9. Terlebih juga, Ms. Agustina telah membimbing kita saat pelajaran Integrated Project, dan membantu kita menyelesaikan KTI. Walaupun kita merasa kesulitan, tetapi Ms. Agustina meyakini kita bahwa kita pasti bisa. Hal itu terbuktikan dari saat saa akan presentasi KTI di Science Week. Kala itu, saya merasa kurang pede dengan diriku bahwa saya dapat menyampaikan materi. Tetapi, saat gladi bersih, Ms. Agustina meyakiniku bisa, dan terbukti saya bisa tampil di panggung dengan optimal. Dengan ini kuucapkan terimakasih sebesar-besarnya kepada Ms. Agustine. Namo Sanghyang Adi Buddhaya, Namo Buddhaya. Gan en 感恩 🙏"
+            },
+            {
+                name: "Leonardo Kwee",
+                studentClass: "IX A",
+                photo: "https://imgur.com/mgPCaEt.jpeg",
+                message: "Ms Agustine yang sudah mengajar kita selama 2 tahun dan merasa ms  udah pindah sekolah. Walaupun saya dan murid murid semua akan kangen ms selama pada masa sma dan kuliah. Dan untuk kepada ms Agustine semangat untuk guru baru yang ada di sekolah barunya ms."
+            },
+            {
+                name: "Matthew Rayne",
+                studentClass: "IX B",
+                photo: "https://imgur.com/MnrLUnW.jpeg",
+                message: "Halo nama saya Matthew Rayne dari 9B, kemarin jumat saya sudah dengar miss akan resign dan tidak akan masuk semester 2, sebelum miss resign saya ingin mengasihtau bahwa kita mengapresiasi cara miss mengajarkan biologi dengan bahasa bahasa yang kita mengerti dan sabar dalam mengajar meskipun kadang bisa marah tapi itu bukan main point saya, jadi saya ingin berterimakasih sudah mengajarkan kita selama 2 tahun dan semoga miss dapat mengajar di sekolah baru dengan aman dan baik dan dapat membimbing anak-anak baru disana"
+            },
+            {
+                name: "Sebastian Nathan",
+                studentClass: "IX A",
+                photo: "https://imgur.com/CZoBt0G.jpeg",
+                message: "mitofo ms agustina,ini sebastian dari 9a,sedih bgt ms mau pisah sama kita😔😔😔😭😭😭 padahal aku kira ms bakalan lama di edbb,aku juga kemaren kaget kalo ms mau pindah,ms sebastian mau berpesan bahwa semoga ms sehat selalu dan tuhan bless ms , kita semua bakal kangen ms,maaf ya ms kalo aku dikelas emg suka remed,suka ga konsen, suka main main,suka ga dengerin ms,kadang aku suka nyebelin,im very sorry ms 😭😭😭😭😭🫶🫶🫶🫶,maaf ya ms klo aku bukan murid yg begitu pinter tapi aku akan selalu coba mengertiin terus,makasih ya ms sudah menjadi guru yang baik,yang sabar , yang kasih aku ruang untuk berbica,i love you ms,God Bless you Ms 😊😊🥰🥰🥰😘😘😘"
+            },
+        ]
+                let studentsData = SHOW_DEFAULT_STUDENTS ? [...DEFAULT_STUDENTS] : [];
+
+        const studentsGrid = document.getElementById('students-grid');
+        const messageModal = document.getElementById('message-modal');
+        let currentIndex = 0;
+
+        // Terapkan link Imgur Ms. Agustine + fallback avatar jika belum diganti
+        const teacherPhotoEl = document.getElementById('teacher-photo');
+        if (teacherPhotoEl) {
+            const htmlTeacherSrc = teacherPhotoEl.getAttribute('src') || '';
+            const chosenTeacherUrl = (TEACHER_IMGUR_URL && !TEACHER_IMGUR_URL.includes('GANTI_LINK_IMGUR'))
+                ? TEACHER_IMGUR_URL
+                : htmlTeacherSrc;
+            setSafeImageSource(
+                teacherPhotoEl,
+                chosenTeacherUrl,
+                createAvatarSVG('#FEF3C7', '#0F172A', '#3F3F46', true, true)
+            );
+        }
+
+        function renderStudents() {
+            studentsGrid.innerHTML = '';
+            studentsData.forEach((student, index) => {
+                const card = document.createElement('div');
+                card.className = 'polaroid-card bg-white p-3 sm:p-4 rounded-2xl shadow-md border-2 border-cream-200 flex flex-col items-center text-center relative group';
+
+                const photoWrap = document.createElement('div');
+                photoWrap.className = 'w-full aspect-square rounded-xl overflow-hidden bg-cream-100 mb-3 relative';
+
+                const img = document.createElement('img');
+                img.alt = student.name;
+                img.referrerPolicy = 'no-referrer';
+                img.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300';
+                setSafeImageSource(
+                    img,
+                    student.photo,
+                    student._localPreview || getDefaultStudentAvatar(index)
+                );
+
+                const badge = document.createElement('div');
+                badge.className = 'absolute bottom-2 inset-x-2 bg-navy-900/80 backdrop-blur-xs text-white text-[11px] font-semibold py-1 px-2 rounded-full shadow';
+                badge.innerHTML = '<i class="fa-regular fa-envelope text-gold-400 mr-1"></i>Klik baca pesan';
+
+                photoWrap.appendChild(img);
+                photoWrap.appendChild(badge);
+
+                const title = document.createElement('h4');
+                title.className = 'font-serif font-bold text-navy-900 text-base sm:text-lg leading-snug';
+                title.textContent = student.name;
+
+                const subtitle = document.createElement('p');
+                subtitle.className = 'text-xs text-slate-500 mt-0.5';
+                subtitle.textContent = student.studentClass;
+
+                card.appendChild(photoWrap);
+                card.appendChild(title);
+                card.appendChild(subtitle);
+
+                card.addEventListener('click', () => openMessageModal(index));
+                studentsGrid.appendChild(card);
+            });
+        }
+
+        function openMessageModal(index) {
+            if (!studentsData.length) return;
+            currentIndex = index;
+            const student = studentsData[currentIndex];
+            
+            const modalImg = document.getElementById('modal-student-photo');
+            modalImg.alt = student.name;
+            modalImg.referrerPolicy = 'no-referrer';
+            setSafeImageSource(
+                modalImg,
+                student.photo,
+                student._localPreview || getDefaultStudentAvatar(currentIndex)
+            );
+
+            document.getElementById('modal-student-name').textContent = student.name;
+            document.getElementById('modal-student-class').querySelector('span').textContent = student.studentClass;
+            document.getElementById('modal-student-message').textContent = student.message;
+            document.getElementById('modal-counter').textContent = `Surat ${currentIndex + 1} dari ${studentsData.length}`;
+
+            messageModal.classList.remove('hidden');
+            messageModal.classList.add('flex');
+        }
+
+        function closeMessageModal() {
+            messageModal.classList.add('hidden');
+            messageModal.classList.remove('flex');
+        }
+
+        document.getElementById('btn-close-message-modal').addEventListener('click', closeMessageModal);
+        document.getElementById('btn-prev-student').addEventListener('click', () => {
+            if (!studentsData.length) return;
+            currentIndex = (currentIndex - 1 + studentsData.length) % studentsData.length;
+            openMessageModal(currentIndex);
+        });
+        document.getElementById('btn-next-student').addEventListener('click', () => {
+            if (!studentsData.length) return;
+            currentIndex = (currentIndex + 1) % studentsData.length;
+            openMessageModal(currentIndex);
+        });
+
+        messageModal.addEventListener('click', (e) => {
+            if (e.target === messageModal) closeMessageModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (messageModal.classList.contains('flex')) {
+                if (e.key === 'Escape') closeMessageModal();
+                if (e.key === 'ArrowLeft') document.getElementById('btn-prev-student').click();
+                if (e.key === 'ArrowRight') document.getElementById('btn-next-student').click();
+            }
+        });
+
+        function mergeStudents(defaultList, remoteList) {
+            if (!SHOW_DEFAULT_STUDENTS) return remoteList;
+            const remoteNames = new Set(remoteList.map(s => String(s.name || '').trim().toLowerCase()));
+            const keptDefaults = defaultList.filter(s => !remoteNames.has(String(s.name || '').trim().toLowerCase()));
+            return [...keptDefaults, ...remoteList];
+        }
+
+        async function loadStudentsFromDatabase() {
+            if (!isDatabaseConfigured()) return;
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, { method: 'GET' });
+                if (!response.ok) throw new Error('Gagal terhubung ke database.');
+                const result = await response.json();
+                if (result.status === 'success' && Array.isArray(result.data)) {
+                    studentsData = mergeStudents(DEFAULT_STUDENTS, result.data);
+                    renderStudents();
+                }
+            } catch (err) {
+                console.warn('Tidak dapat memuat data dari Google Spreadsheet:', err);
+            }
+        }
+
+        // Efek Kelopak Emas Jatuh Lembut
+        const particlesContainer = document.getElementById('particles-container');
+        for (let i = 0; i < 16; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal text-gold-400 select-none';
+            petal.innerHTML = '✦';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            petal.style.animationDuration = (Math.random() * 8 + 8) + 's';
+            petal.style.animationDelay = (Math.random() * 5) + 's';
+            particlesContainer.appendChild(petal);
+        }
+
+        renderStudents();
+        loadStudentsFromDatabase();
+    </script>
+</body>
+</html>
